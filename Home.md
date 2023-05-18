@@ -1,6 +1,18 @@
-Welcome to the AbendInfo Wiki!
+AbendInfo Wiki
+
+## AbendInfo - Abnormal End Information
 
 Objective/Goal: To get a better understanding of an ESP8266 crash. In particular, the frustrating inexplicable Hardware WDT Reset and the Software WDT Reset.
+
+1. Collect information about the crash not present in the stack trace.
+2. Convert some crash conditions that result in Hardware WDT Reset into `ill`, exccause 0, exception event.
+3. Recover the source of some Software WDT Resets
+4. Buffer/capture the last `ets_printf` just before: 2 and 3.
+5. Convert unhandled breakpoints to `ill`, exccause 0, exception event. 
+6. Replace unattended Boot ROM exceptions with the SDK's general exception handler. 
+7. Without 5 and 6 their default logic would lead to HWDT Resets.
+
+
 
 Generally, Hardware WDT Reset and Software WDT Reset crashes are thought to be the result of an Infinite Loop. However, they are not always directly caused by the user's Sketch. 
 1. Some are the results of unhandled breakpoints in the SDK or Boot ROM, and others result from unhandled exceptions which fall into the unhandled breakpoint path. These breakpoints can usually be caught with `gdb`. However, nobody runs their sketch all the time with `gdb` and some failures are so infrequent that `gdb` is just not a viable monitoring tool for the crash.
