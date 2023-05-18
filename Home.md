@@ -1,6 +1,6 @@
 Welcome to the AbendInfo Wiki!
 
-Objective/Goal: To get a better understanding of an ESP8266 crash. In particular, the ever frustrating inexplicable Hardware WDT Reset and the Software WDT Reset.
+Objective/Goal: To get a better understanding of an ESP8266 crash. In particular, the frustrating inexplicable Hardware WDT Reset and the Software WDT Reset.
 
 Generally, Hardware WDT Reset and Software WDT Reset crashes are thought to be the result of an Infinite Loop. However, they are not always directly caused by the user's Sketch. 
 1. Some are the results of unhandled breakpoints in the SDK or Boot ROM, and others result from unhandled exceptions which fall into the unhandled breakpoint path. These breakpoints can usually be caught with `gdb`. However, nobody runs their sketch all the time with `gdb` and some failures are so infrequent that `gdb` is just not a viable monitoring tool for the crash.
